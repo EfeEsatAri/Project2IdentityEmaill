@@ -1,0 +1,45 @@
+﻿@model Project2IdentityEmaill.Dtos.ConfirmCodeDto
+@{
+    Layout = null;
+}
+
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+    }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width:400px; border-radius:20px;">
+
+        <div class="text-center mb-3">
+            <div style="font-size:55px;">📧</div>
+            <h4 class="mt-2">Email Doğrulama</h4>
+            <p class="text-muted" style="font-size:14px;">
+                Email adresinize gönderilen 6 haneli doğrulama kodunu giriniz.
+            </p>
+        </div>
+
+        <form method="post">
+            <div class="mb-3">
+                <input asp-for="Code"
+                       class="form-control text-center fs-4"
+                       maxlength="6"
+                       pattern="\d{6}"
+                       title="Lütfen 6 haneli rakam giriniz"
+                       placeholder="______"
+                       required />
+            </div>
+
+            <button class="btn btn-success w-100">
+                Doğrula
+            </button>
+
+            <div class="text-danger mt-2" asp-validation-summary="ModelOnly"></div>
+        </form>
+
+    </div>
+</div>

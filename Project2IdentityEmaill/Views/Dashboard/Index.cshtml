@@ -1,0 +1,173 @@
+﻿@model Project2IdentityEmaill.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-breadcrumb">
+    <div class="row">
+        <div class="col-12 align-self-center">
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+
+    <!-- ÜST KARTLAR -->
+    <div class="row">
+        <div class="col-lg-3 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="message-square"></i>
+                    <span class="d-block my-3">Toplam Mesaj</span>
+                    <h3 class="mb-0">@Model.TotalMessages</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="inbox"></i>
+                    <span class="d-block my-3">Bana Gelen Mesaj</span>
+                    <h3 class="mb-0">@Model.IncomingMessages</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="send"></i>
+                    <span class="d-block my-3">Attığım Mesaj</span>
+                    <h3 class="mb-0">@Model.SentMessages</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="users"></i>
+                    <span class="d-block my-3">Toplam Kullanıcı</span>
+                    <h3 class="mb-0">@Model.TotalUsers</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT KARTLAR -->
+    <div class="row mt-3">
+        <div class="col-lg-4 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="star"></i>
+                    <span class="d-block my-3">Yıldızlı Mesaj</span>
+                    <h3 class="mb-0">@Model.StarredMessages</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="bell"></i>
+                    <span class="d-block my-3">Okunmamış Mesaj</span>
+                    <h3 class="mb-0">@Model.UnreadMessages</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="d-flex p-3 bg-gradient-primary text-white rounded">
+                <div>
+                    <i class="text-white op-7" data-feather="folder"></i>
+                    <span class="d-block my-3">Toplam Kategori</span>
+                    <h3 class="mb-0">@Model.TotalCategories</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br />
+
+    <!-- TABLO -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+
+                    <h4 class="card-title">Yıldızlı Mesajlar</h4>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table no-wrap v-middle">
+                            <thead>
+                                <tr>
+                                    <th>Gönderici</th>
+                                    <th>Konu</th>
+                                    <th>Durum</th>
+                                    <th>Kategori</th>
+                                    <th>Tarih</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var msg in Model.Last5Messages)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="~/mendy-admin/package/assets/images/users/2.jpg"
+                                                     class="rounded-circle" width="40" />
+                                                <div class="ml-2">
+                                                    @msg.SenderEmail
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td>@msg.Subject</td>
+
+                                        <td>
+                                            @if (msg.IsStatus)
+                                            {
+                                                <span class="badge badge-success">Okundu</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-warning text-white">Okunmadı</span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @{
+                                                string categoryName = msg.MessageCategory?.CategoryName ?? "Yok";
+                                                string badgeClass = "badge-secondary";
+
+                                                switch (msg.MessageCategoryId)
+                                                {
+                                                    case 2: badgeClass = "badge-primary"; break;
+                                                    case 3: badgeClass = "badge-success"; break;
+                                                    case 4: badgeClass = "badge-danger"; break;
+                                                    case 5: badgeClass = "badge-warning"; break;
+                                                    case 6: badgeClass = "badge-dark"; break;
+                                                }
+                                            }
+
+                                            <span class="badge @badgeClass text-white">
+                                                @categoryName
+                                            </span>
+                                        </td>
+
+                                        <td>@msg.SendDate.ToString("dd.MM.yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

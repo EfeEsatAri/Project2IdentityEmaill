@@ -1,0 +1,117 @@
+﻿@model Project2IdentityEmaill.Dtos.LoginUserDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" type="image/png" sizes="16x16" href="~/mendy-admin/package/assets/images/favicon.png">
+    <title>Giriş Yap</title>
+
+    <link href="~/mendy-admin/package/dist/css/style.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="preloader">
+            <div class="lds-ripple">
+                <div class="lds-pos"></div>
+                <div class="lds-pos"></div>
+            </div>
+        </div>
+
+        <div class="auth-wrapper d-flex no-block justify-content-center align-items-center"
+             style="background:url(/mendy-admin/package/assets/images/big/auth-bg.jpg) no-repeat center center;">
+
+            <div class="auth-box">
+                <div>
+                    <div class="logo text-center">
+                        <span class="d-block">
+                            <img src="~/mendy-admin/package/assets/images/logo-icon.png" />
+                        </span>
+                        <h5 class="font-medium mb-3">Hesabına Giriş Yap</h5>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+
+                            <form method="post" class="form-horizontal">
+
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input asp-for="Username"
+                                               class="form-control form-control-lg"
+                                               placeholder="Kullanıcı Adı" />
+                                        <span asp-validation-for="Username" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-12">
+                                        <input asp-for="Password"
+                                               type="password"
+                                               class="form-control form-control-lg"
+                                               placeholder="Şifre" />
+                                        <span asp-validation-for="Password" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mt-2">
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input asp-for="IsAgreementAccepted" class="form-check-input" />
+                                            <label class="form-check-label">
+                                                <a href="/Home/Terms" target="_blank">
+                                                    Kullanım Sözleşmesini
+                                                </a> okudum ve kabul ediyorum.
+                                            </label>
+                                        </div>
+                                        <span asp-validation-for="IsAgreementAccepted" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="text-danger" asp-validation-summary="ModelOnly"></div>
+
+                                <div class="row form-group text-center mt-3">
+                                    <div class="col-12">
+                                        <button class="btn btn-block btn-lg bg-gradient-primary text-white">
+                                            GİRİŞ YAP
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group mb-0 mt-2">
+                                    <div class="col-12 text-center">
+                                        Hesabın yok mu?
+                                        <a href="/Register/CreateUser" class="text-primary ml-1">
+                                            <b>Kayıt Ol</b>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/mendy-admin/package/assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/mendy-admin/package/assets/libs/popper.js/dist/umd/popper.min.js"></script>
+    <script src="~/mendy-admin/package/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(".preloader").fadeOut();
+    </script>
+</body>
+</html>

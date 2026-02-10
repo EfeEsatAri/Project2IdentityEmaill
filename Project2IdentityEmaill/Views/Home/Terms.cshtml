@@ -1,0 +1,106 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Kullanım Şartları</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+        }
+
+        .terms-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #2a5298;
+        }
+
+        h5 {
+            margin-top: 20px;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .btn-back {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="terms-card">
+
+                <h2 class="text-center mb-4">📜 Kullanım Şartları</h2>
+
+                <p class="text-muted text-center">
+                    Bu web sitesine kayıt olan ve giriş yapan her kullanıcı aşağıdaki şartları kabul etmiş sayılır.
+                </p>
+
+                <h5>1. Üyelik ve Hesap Güvenliği</h5>
+                <p>
+                    Kullanıcı, hesap bilgilerinin güvenliğinden kendisi sorumludur.
+                    Şifre paylaşımı sonucu oluşabilecek sorunlardan site yönetimi sorumlu değildir.
+                </p>
+
+                <h5>2. Mesajlaşma Kuralları</h5>
+                <p>
+                    Hakaret, tehdit, spam, yasa dışı içerik ve uygunsuz davranışlar yasaktır.
+                    Kurallara uymayan kullanıcıların hesapları askıya alınabilir.
+                </p>
+
+                <h5>3. Gizlilik</h5>
+                <p>
+                    Kullanıcı bilgileri üçüncü kişilerle paylaşılmaz.
+                    Sistem yalnızca teknik gereksinimler için veri saklar.
+                </p>
+
+                <h5>4. Sorumluluk Reddi</h5>
+                <p>
+                    Kullanıcıların paylaştığı içeriklerden platform yönetimi doğrudan sorumlu değildir.
+                    Her kullanıcı kendi içeriğinden sorumludur.
+                </p>
+
+                <h5>5. Değişiklik Hakkı</h5>
+                <p>
+                    Site yönetimi kullanım şartlarında önceden bildirim yapmaksızın değişiklik yapma hakkını saklı tutar.
+                </p>
+
+                <hr />
+
+                <p class="text-center text-muted">
+                    Siteyi kullanan tüm kullanıcılar bu şartları kabul etmiş sayılır.
+                </p>
+
+                <div class="text-center mt-4">
+                    <a href="/Login/UserLogin" class="btn btn-primary btn-back">
+                        Giriş Sayfasına Dön
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

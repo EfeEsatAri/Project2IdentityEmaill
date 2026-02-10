@@ -1,0 +1,90 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+@await Html.PartialAsync("_HeadPartial.cshtml")
+
+<style>
+    body {
+        background-color: #1e1e2f;
+        color: #e4e4e4;
+        margin: 0;
+    }
+
+    .layout-flex {
+        display: flex;
+    }
+
+    .sidebar {
+        width: 230px;
+        min-height: 100vh;
+        background: #151521;
+        padding: 20px;
+    }
+
+        .sidebar h4 {
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cfcfe8;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+            .sidebar a:hover {
+                background: #2f2f45;
+                color: #fff;
+            }
+
+    .content-wrapper {
+        flex: 1;
+        padding: 30px;
+        min-height: 100vh;
+    }
+
+    .content-card {
+        background: #2a2a3d;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.4);
+        padding: 30px;
+    }
+
+    input, button {
+        background-color: #3a3a55;
+        color: #fff;
+        border-color: #555;
+    }
+</style>
+
+<body>
+    <div class="preloader">
+        <div class="lds-ripple">
+            <div class="lds-pos"></div>
+            <div class="lds-pos"></div>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+        @await Html.PartialAsync("_HeaderPartial.cshtml")
+        <br /><br />
+        <div class="layout-flex">
+            <div class="content-wrapper">
+                <div class="content-card">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+        @await Html.PartialAsync("_PagePartial.cshtml")
+    </div>
+    @await Html.PartialAsync("_ScriptPartial.cshtml")
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

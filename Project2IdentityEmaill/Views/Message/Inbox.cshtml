@@ -1,0 +1,126 @@
+﻿@model List<Project2IdentityEmaill.Entities.Message>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h4 class="card-title">Gelen Mesaj Listesi</h4>
+                    </div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <table class="table no-wrap v-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>★</th>
+                                <th>Gönderici</th>
+                                <th>Konu</th>
+                                <th>Kategori</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>Aç</th>
+                                <th>Sil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.MessageId</td>
+
+                                    <!-- YILDIZ -->
+                                    <td>
+                                        @if (item.IsStarred)
+                                        {
+                                            <a href="/Message/ToggleStar/@item.MessageId"
+                                               class="btn btn-warning btn-sm">★</a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/Message/ToggleStar/@item.MessageId"
+                                               class="btn btn-outline-warning btn-sm">☆</a>
+                                        }
+                                    </td>
+
+                                    <!-- GÖNDERİCİ -->
+                                    <td>
+                                        <span class="text-dark">@item.SenderEmail</span>
+                                    </td>
+
+                                    <!-- KONU -->
+                                    <td>@item.Subject</td>
+
+                                    <!-- KATEGORİ -->
+                                    <td>
+                                        @{
+                                            string categoryName = item.MessageCategory?.CategoryName ?? "Yok";
+                                            string badgeClass = "badge-secondary";
+
+                                            switch (item.MessageCategoryId)
+                                            {
+                                                case 1: badgeClass = "badge-secondary"; break; // Genel
+                                                case 2: badgeClass = "badge-primary"; break;   // İş
+                                                case 3: badgeClass = "badge-success"; break;   // Aile
+                                                case 4: badgeClass = "badge-danger"; break;    // Özel
+                                                case 5: badgeClass = "badge-warning"; break;   // Destek
+                                                case 6: badgeClass = "badge-dark"; break;      // Sistem
+                                            }
+                                        }
+
+                                        <span class="badge @badgeClass">
+                                            @categoryName
+                                        </span>
+                                    </td>
+
+                                    <!-- TARİH -->
+                                    <td>
+                                        @item.SendDate.ToString("dd.MM.yyyy")
+                                    </td>
+
+                                    <!-- DURUM -->
+                                    <td>
+                                        @if (item.IsStatus)
+                                        {
+                                            <span class="badge badge-success">Okundu</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">Okunmadı</span>
+                                        }
+                                    </td>
+
+                                    <!-- AÇ -->
+                                    <td>
+                                        <a href="/Message/MessageDetail/@item.MessageId"
+                                           class="btn btn-info btn-sm">
+                                            Aç
+                                        </a>
+                                    </td>
+
+                                    <!-- SİL -->
+                                    <td>
+                                        <a href="/Message/MessageDelete/@item.MessageId"
+                                           class="btn btn-danger btn-sm">
+                                            Sil
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

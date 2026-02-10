@@ -1,0 +1,65 @@
+﻿@model Project2IdentityEmaill.Entities.Message
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="d-flex align-items-center mb-3">
+                    <h4 class="card-title">Yeni Mesaj Gönder</h4>
+                </div>
+
+                <form method="post">
+
+                    <div class="form-group">
+                        <label>Konu</label>
+                        <input type="text" asp-for="Subject" class="form-control" />
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label>Alıcı Email</label>
+                        <input type="email" asp-for="ReceiverEmail" class="form-control" />
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label>Kategori</label>
+                        <select asp-for="MessageCategoryId" class="form-control">
+                            <option value="">Seçiniz</option>
+                            <option value="1">Genel</option>
+                            <option value="2">İş</option>
+                            <option value="3">Aile</option>
+                            <option value="4">Özel</option>
+                            <option value="5">Destek</option>
+                            <option value="6">Sistem</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label>Mesaj</label>
+
+                        <textarea id="MessageDetail" asp-for="MessageDetail" class="form-control" rows="6"></textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Mesajı Gönder
+                        </button>
+                        <a href="/Message/Inbox" class="btn btn-secondary btn-sm ml-2">
+                            İptal
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace('MessageDetail');
+</script>

@@ -1,0 +1,89 @@
+/* ===============================
+   GLOBAL
+================================ */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #f5f3ff; /* Açýk mor arka plan */
+}
+
+/* ===============================
+   BOOTSTRAP FOCUS MOR
+================================ */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem rgba(109, 40, 217, 0.6);
+    border-color: #6d28d9;
+}
+
+/* ===============================
+   HEADER (TOPBAR) ? DÜZELTÝLDÝ
+================================ */
+.topbar .navbar.header-gradient {
+    background: linear-gradient(135deg, #4c1d95, #6d28d9) !important;
+    box-shadow: 0 6px 16px rgba(76, 29, 149, 0.35);
+}
+
+
+
+/* ===============================
+   PROFÝL FOTO
+================================ */
+.pro-pic img {
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    transition: all 0.3s ease;
+}
+
+.pro-pic:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 0 14px rgba(192, 132, 252, 0.9);
+}
+
+/* ===============================
+   DROPDOWN (USER MENU)
+================================ */
+.dropdown-menu.user-dd {
+    border-radius: 16px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 25px rgba(76, 29, 149, 0.25);
+}
+
+.user-dd .bg-light {
+    background: linear-gradient(135deg, #ede9fe, #ddd6fe) !important;
+}
+
+.user-dd .dropdown-item {
+    transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+    .user-dd .dropdown-item:hover {
+        background: #ede9fe;
+        padding-left: 1.5rem;
+    }
+
+/* ===============================
+   BUTONLAR
+================================ */
+.btn-success {
+    background: linear-gradient(135deg, #6d28d9, #4c1d95);
+    border: none;
+}
+
+    .btn-success:hover {
+        opacity: 0.9;
+    }
